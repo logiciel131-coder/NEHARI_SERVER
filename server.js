@@ -14,10 +14,10 @@ const mailTransporter = nodemailer.createTransport({
         pass: process.env.GMAIL_APP_PASSWORD
     }
 });
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "1mb" }));app.get("/app", (req, res) => {
-    res.sendFile(path.join(__dirname, "..", "6_CONNECTED.html"));
+    res.sendFile(path.join(__dirname, "6_CONNECTED.html"));
 });
 
 const dbPath = path.join(__dirname, "nehari_sante_test.db");
@@ -651,7 +651,7 @@ app.use((err, req, res, next) => {
 
 initializeDatabase()
     .then(() => {
-        app.listen(PORT, "127.0.0.1", () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log("NEHARI SANTE server running at http://127.0.0.1:" + PORT);
             console.log("Database path: " + dbPath);
             console.log("Mode: LOCAL TEST ONLY");
